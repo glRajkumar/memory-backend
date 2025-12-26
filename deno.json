@@ -1,10 +1,17 @@
 {
   "imports": {
     "@/": "./src/",
-    "hono": "jsr:@hono/hono@^4.11.3"
+    "@types/nodemailer": "npm:@types/nodemailer@^7.0.4",
+    "bcrypt": "jsr:@felix/bcrypt@^1.0.8",
+    "@hono/zod-validator": "jsr:@hono/zod-validator@^0.7.6",
+    "hono": "jsr:@hono/hono@^4.11.3",
+    "mongoose": "npm:mongoose@^9.0.2",
+    "nodemailer": "npm:nodemailer@^7.0.12",
+    "redis": "npm:redis@^5.10.0",
+    "zod": "npm:zod@^4.2.1"
   },
   "tasks": {
-    "dev": "deno run --watch --env-file --allow-env --allow-sys --allow-read --allow-net main.ts",
+    "dev": "deno run --watch --env-file --allow-env --allow-sys --allow-read --allow-net --allow-write --allow-ffi main.ts",
     "start": "deno run -A --env-file main.ts"
   },
   "compilerOptions": {
@@ -15,6 +22,12 @@
     "semiColons": false,
     "singleQuote": true,
     "trailingCommas": "onlyMultiLine",
-    "indentWidth": 2
+    "indentWidth": 2,
+    "lineWidth": 120
+  },
+  "lint": {
+    "rules": {
+      "exclude": ["no-explicit-any"]
+    }
   }
 }
