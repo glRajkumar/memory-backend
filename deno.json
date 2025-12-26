@@ -5,6 +5,7 @@
     "bcrypt": "jsr:@felix/bcrypt@^1.0.8",
     "@hono/zod-validator": "jsr:@hono/zod-validator@^0.7.6",
     "hono": "jsr:@hono/hono@^4.11.3",
+    "hono-rate-limiter": "npm:hono-rate-limiter@^0.5.2",
     "mongoose": "npm:mongoose@^9.0.2",
     "nodemailer": "npm:nodemailer@^7.0.12",
     "redis": "npm:redis@^5.10.0",

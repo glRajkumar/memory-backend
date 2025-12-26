@@ -13,6 +13,7 @@
     "jsr:@std/path@1": "1.1.4",
     "jsr:@std/path@^1.1.4": "1.1.4",
     "npm:@types/nodemailer@^7.0.4": "7.0.4",
+    "npm:hono-rate-limiter@~0.5.2": "0.5.2_hono@4.11.3",
     "npm:mongoose@^9.0.2": "9.0.2",
     "npm:nodemailer@^7.0.12": "7.0.12",
     "npm:redis@^5.10.0": "5.10.0_@redis+client@5.10.0",
@@ -946,6 +947,15 @@
       ],
       "bin": true
     },
+    "hono-rate-limiter@0.5.2_hono@4.11.3": {
+      "integrity": "sha512-AMgn16vbzpt6Qy+sZJ9h5yuH9iBIybc5ZrUktoY7Xy6OOPIwR2TjmLzwdDPlTPZPKD/C75811rYwK0WPwEzvXw==",
+      "dependencies": [
+        "hono"
+      ]
+    },
+    "hono@4.11.3": {
+      "integrity": "sha512-PmQi306+M/ct/m5s66Hrg+adPnkD5jiO6IjA7WhWw0gSBSo1EcRegwuI1deZ+wd5pzCGynCcn2DprnE4/yEV4w=="
+    },
     "kareem@3.0.0": {
       "integrity": "sha512-RKhaOBSPN8L7y4yAgNhDT2602G5FD6QbOIISbjN9D6mjHPeqeg7K+EB5IGSU5o81/X2Gzm3ICnAvQW3x3OP8HA=="
     },
@@ -1047,6 +1057,7 @@
       "jsr:@hono/hono@^4.11.3",
       "jsr:@hono/zod-validator@~0.7.6",
       "npm:@types/nodemailer@^7.0.4",
+      "npm:hono-rate-limiter@~0.5.2",
       "npm:mongoose@^9.0.2",
       "npm:nodemailer@^7.0.12",
       "npm:redis@^5.10.0",

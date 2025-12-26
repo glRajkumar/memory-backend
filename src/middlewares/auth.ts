@@ -30,7 +30,7 @@ async function getUser(_id: string): Promise<userVarT | null> {
   return null
 }
 
-const authMiddleware = createMiddleware(async (c, next) => {
+export const authMiddleware = createMiddleware(async (c, next) => {
   try {
     const token = c.req.header('Authorization')?.replace('Bearer ', '')
     if (!token) return c.json({ message: 'Unauthorized' }, 401)
@@ -54,5 +54,3 @@ const authMiddleware = createMiddleware(async (c, next) => {
     return c.json({ message: 'Invalid token' }, 400)
   }
 })
-
-export default authMiddleware

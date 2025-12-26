@@ -24,3 +24,13 @@ export const tokenValidity = {
   accessToken: 60 * 30, // 30 min
   refreshToken: 60 * 60 * 24 * 7, // 7 days
 } as const
+
+export const mostRestrictedRoutes_rl = [
+  'health',
+  'login',
+  'register',
+  'access-token',
+  'forgot-pass',
+  'reset-pass',
+  'verify',
+] as const

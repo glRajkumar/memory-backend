@@ -22,9 +22,9 @@ import {
   verifyAccountSchema,
 } from '@/schemas/account.ts'
 import { emailObjSchema, userSchema } from '@/schemas/general.ts'
+import { zv } from '@/schemas/custom-validate.ts'
 
-import authMiddleware from '@/middlewares/auth.ts'
-import { zv } from '../schemas/custom-validate.ts'
+import { authMiddleware } from '@/middlewares/auth.ts'
 
 const accountRoutes = new Hono()
 
