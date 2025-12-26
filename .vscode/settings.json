@@ -1,0 +1,8 @@
+{
+  "deno.enablePaths": [
+    "./"
+  ],
+  "editor.inlayHints.enabled": "off",
+  "deno.enable": true,
+  "editor.defaultFormatter": "denoland.vscode-deno"
+}

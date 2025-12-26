@@ -1,0 +1,20 @@
+{
+  "imports": {
+    "@/": "./src/",
+    "hono": "jsr:@hono/hono@^4.11.3"
+  },
+  "tasks": {
+    "dev": "deno run --watch --env-file --allow-env --allow-sys --allow-read --allow-net main.ts",
+    "start": "deno run -A --env-file main.ts"
+  },
+  "compilerOptions": {
+    "jsx": "precompile",
+    "jsxImportSource": "hono/jsx"
+  },
+  "fmt": {
+    "semiColons": false,
+    "singleQuote": true,
+    "trailingCommas": "onlyMultiLine",
+    "indentWidth": 2
+  }
+}
