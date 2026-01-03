@@ -1,6 +1,7 @@
 {
   "imports": {
     "@/": "./src/",
+    "@felix/argon2": "jsr:@felix/argon2@^3.0.2",
     "@types/nodemailer": "npm:@types/nodemailer@^7.0.4",
     "@hono/zod-validator": "jsr:@hono/zod-validator@^0.7.6",
     "better-auth": "npm:better-auth@^1.4.9",

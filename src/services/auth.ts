@@ -6,6 +6,8 @@ import mongoose from 'mongoose'
 import { connectRedis, redisClient } from './connect-redis.ts'
 import { connectMongo } from './connect-mongo.ts'
 
+import { hashPassword, verifyPassword } from '@/utils/password.ts'
+
 import {
   sendDeleteAccountVerification,
   sendResetPassword,
@@ -22,6 +24,9 @@ try {
 const db = mongoose.connection.getClient().db('memory')
 
 export const auth = betterAuth({
+  account: {
+    modelName: 'accounts',
+  },
   user: {
     modelName: 'users',
     deleteUser: {
@@ -29,9 +34,16 @@ export const auth = betterAuth({
       sendDeleteAccountVerification,
     },
   },
+  verification: {
+    modelName: 'verifications',
+  },
   emailAndPassword: {
     enabled: true,
-    requireEmailVerification: true,
+    // requireEmailVerification: true,
+    password: {
+      hash: hashPassword,
+      verify: verifyPassword,
+    },
     sendResetPassword,
   },
   emailVerification: {
@@ -47,6 +59,16 @@ export const auth = betterAuth({
     },
     delete: async (key) => {
       await redisClient.del(key)
+    },
+  },
+  rateLimit: {
+    enabled: true,
+    max: 50,
+    customRules: {
+      '/get-session': {
+        window: 60,
+        max: 100,
+      },
     },
   },
   database: mongodbAdapter(db as any),
