@@ -1,15 +1,12 @@
-import { env, tokenEnums } from '@/utils/enums.ts'
-import { getToken } from '@/utils/token.ts'
-
+import { User } from 'better-auth'
+import { sendEmail } from '../services/transporter.ts'
 import { templete } from './template.ts'
 
 const product = 'Product name'
 
-export async function welcome(_id: string) {
-  const verifyToken = await getToken({ _id }, tokenEnums.verifyToken)
-  const verificationUrl = `${env.FRONTEND_URL}/auth/verify?token=${verifyToken}`
-
-  return {
+export async function welcomeEmail(user: Pick<User, 'email' | 'name'>) {
+  await sendEmail({
+    email: user.email,
     subject: `Welcome to ${product}`,
     html: templete({
       headStyle: `
@@ -33,11 +30,7 @@ export async function welcome(_id: string) {
   <p>Dear Valued Member,</p>
   <p>We're absolutely delighted to welcome you to ${product}! Thank you for choosing us.</p>
 </div>
-
-<div style="text-align: center;">
-  <a href="${verificationUrl}" class="cta-button" target="_blank">Verify Email</a>
-</div>
 `,
     }),
-  }
+  })
 }

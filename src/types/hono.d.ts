@@ -1,14 +1,8 @@
-import { auth } from '../services/auth.ts'
-
-type userVarT = {
-  _id: string
-  isBlocked: boolean
-  isDeleted: boolean
-}
+import { Session, User } from 'better-auth'
 
 type Env = {
   Variables: {
-    user: typeof auth.$Infer.Session.user
-    session: typeof auth.$Infer.Session.session
+    user: User
+    session: Session
   }
 }
