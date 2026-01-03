@@ -1,21 +1,5 @@
 import { z } from 'zod'
 
-export const emailSchema = z.email('Invalid email address')
-
-export const passwordSchema = z.string('Password is required')
-  .min(6, 'Password must be at least 6 characters')
-  .max(18, 'Password must be at most 18 characters')
-
-export const emailObjSchema = z.object({
-  email: emailSchema,
-})
-
-export const userSchema = z.object({
-  email: emailSchema.optional(),
-  password: passwordSchema,
-  fullName: z.string('Full Name is required').min(3, 'Full Name must be at least 3 characters'),
-})
-
 export const skipLimitSchema = z.object({
   skip: z.coerce.number().optional().default(0),
   limit: z.coerce.number().optional().default(10),

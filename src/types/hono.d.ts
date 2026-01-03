@@ -1,3 +1,5 @@
+import { auth } from '../services/auth.ts'
+
 type userVarT = {
   _id: string
   isBlocked: boolean
@@ -6,6 +8,7 @@ type userVarT = {
 
 type Env = {
   Variables: {
-    user: userVarT
+    user: typeof auth.$Infer.Session.user
+    session: typeof auth.$Infer.Session.session
   }
 }

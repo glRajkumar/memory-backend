@@ -1,0 +1,49 @@
+@host = http://localhost:8000/api/auth
+@origin= http://localhost:3000
+
+
+### signup
+POST {{host}}/sign-up/email
+Content-Type: application/json
+Origin: {{origin}}
+
+{
+  "email": "raj3@gmail.com",
+  "password": "hjjouogbjcxjxc",
+  "name": "Raj"
+}
+
+
+### signin
+POST {{host}}/sign-in/email
+Content-Type: application/json
+Origin: {{origin}}
+
+{
+  "email": "raj3@gmail.com",
+  "password": "hjjouogbjcxjxc"
+}
+
+
+### signout
+POST {{host}}/sign-out
+Content-Type: application/json
+Origin: {{origin}}
+
+{}
+
+
+
+### me
+GET http://localhost:8000/api/account/me
+Content-Type: application/json
+Origin: {{origin}}
+
+
+
+
+
+
+
+
+

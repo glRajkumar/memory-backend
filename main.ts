@@ -13,16 +13,9 @@ import { authMiddleware } from '@/middlewares/auth.ts'
 
 import accountRoutes from '@/routes/account.ts'
 
-import { connectRedis, redisClient } from '@/services/connect-redis.ts'
-import { connectMongo } from '@/services/connect-mongo.ts'
-
 import { env, mostRestrictedRoutes_rl } from '@/utils/enums.ts'
-
-try {
-  await Promise.all([connectMongo(), connectRedis()])
-} catch {
-  Deno.exit(1)
-}
+import { redisClient } from '@/services/connect-redis.ts'
+import { auth } from '@/services/auth.ts'
 
 const app = new Hono().basePath('api')
 
@@ -30,6 +23,8 @@ app.use(logger())
 app.use(cors({ origin: env.FRONTEND_URL, credentials: true }))
 app.use(secureHeaders())
 app.use(compress())
+
+app.on(['POST', 'GET'], '/auth/*', (c) => auth.handler(c.req.raw))
 
 app.use(rateLimiter({
   limit: (c) => {
@@ -47,12 +42,11 @@ app.use(rateLimiter({
   handler: (c) => c.json({ message: 'Too many requests' }, 429),
 }) as any)
 
-app.route('/account', accountRoutes)
-
 app.get('/health', (c) => c.json({ status: 'ok' }))
 
 app.use(authMiddleware)
-app.get('/protected', (c) => c.json({ status: 'ok' }))
+
+app.route('/account', accountRoutes)
 
 app.notFound((c) => c.json({ message: 'Route not found' }, 404))
 
@@ -64,7 +58,8 @@ app.onError((err, c) => {
 
 const shutdown = (signal: string) => {
   console.log(`Shutting down (${signal})`)
-  mongoose.connection.close(), redisClient.quit()
+  mongoose.connection.close()
+  redisClient.quit()
   Deno.exit(0)
 }
 
