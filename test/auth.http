@@ -8,7 +8,7 @@ Content-Type: application/json
 Origin: {{origin}}
 
 {
-  "email": "ujyhl@emaxasp.com",
+  "email": "ujyh@emaxasp.com",
   "password": "hjjouogbjcxjxc",
   "name": "Raj"
 }
@@ -20,7 +20,7 @@ Content-Type: application/json
 Origin: {{origin}}
 
 {
-  "email": "ujyhl@emaxasp.com",
+  "email": "ujyh@emaxasp.com",
   "password": "hjjouogbjcxjxc"
 }
 
@@ -31,7 +31,7 @@ Content-Type: application/json
 Origin: {{origin}}
 
 {
-  "email": "ujyhl@emaxasp.com"
+  "email": "ujyh@emaxasp.com"
 }
 
 
@@ -47,7 +47,7 @@ Content-Type: application/json
 Origin: {{origin}}
 
 {
-  "email": "ujyhl@emaxasp.com"
+  "email": "ujyh@emaxasp.com"
 }
 
 
@@ -91,6 +91,7 @@ Origin: {{origin}}
 GET http://localhost:8000/api/account/me
 Content-Type: application/json
 Origin: {{origin}}
+X-Forwarded-For: 12.13.16.16
 
 
 ### logout

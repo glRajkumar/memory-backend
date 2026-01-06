@@ -4,7 +4,7 @@
     "@felix/argon2": "jsr:@felix/argon2@^3.0.2",
     "@types/nodemailer": "npm:@types/nodemailer@^7.0.4",
     "@hono/zod-validator": "jsr:@hono/zod-validator@^0.7.6",
-    "better-auth": "npm:better-auth@^1.4.9",
+    "better-auth": "npm:better-auth@^1.4.10",
     "hono": "jsr:@hono/hono@^4.11.3",
     "hono-rate-limiter": "npm:hono-rate-limiter@^0.5.2",
     "mongoose": "npm:mongoose@^9.0.2",

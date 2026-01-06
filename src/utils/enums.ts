@@ -8,12 +8,4 @@ export const env = {
   EMAIL_PASS: Deno.env.get('EMAIL_PASS') || '',
 } as const
 
-export const mostRestrictedRoutes_rl = [
-  'health',
-  'login',
-  'register',
-  'access-token',
-  'forgot-pass',
-  'reset-pass',
-  'verify',
-] as const
+export const publicRoutes = ['health'] as const
